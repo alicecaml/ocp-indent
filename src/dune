@@ -26,17 +26,3 @@
  (libraries bytes ocp-indent.lexer)
  (modules compat pos util nstream)
 )
-(library
- (name ocp_indent_dynlink)
- (public_name ocp-indent.dynlink)
- (wrapped false)
- (modules indentLoader)
- (libraries findlib dynlink ocp-indent.lexer ocp-indent.utils)
-)
-(executable
- (name indentMain)
- (public_name ocp-indent)
- (modules indentVersion indentArgs indentMain)
- (libraries cmdliner ocp-indent.lexer ocp-indent.lib ocp-indent.dynlink unix)
- (flags :standard -w -9)
-)
